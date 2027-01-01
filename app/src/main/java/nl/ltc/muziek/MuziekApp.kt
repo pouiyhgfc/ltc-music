@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -191,7 +192,8 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
         if (nuOpen && huidig != null) {
             BackHandler { nuOpen = false }
             NuScherm(huidig, staat, opId, favoriet = huidig.sleutel in lijsten[FAVORIETEN].orEmpty(), onFavoriet = { model.lijsten.wissel(FAVORIETEN, huidig.sleutel) }, onMeer = { menu = huidig }) { nuOpen = false }
-            Melding(bericht, { bericht = null }, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
+            // boven in beeld, over de hoes: onderaan zitten hier de knoppen
+            Melding(bericht, { bericht = null }, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp))
         }
         if (mappenOpen) {
             BackHandler { mappenOpen = false }

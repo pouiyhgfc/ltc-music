@@ -36,12 +36,14 @@ class Lijsten(context: Context) {
 
     private fun bewaar(nieuw: Map<String, List<String>>) {
         _alle.value = mapOf(FAVORIETEN to nieuw[FAVORIETEN].orEmpty()) + nieuw
-        bewaard.edit { putString("alle", JSONObject(nieuw.mapValues { JSONArray(it.value) }).toString()) }
+        bewaard.edit { putString("alle", JSONObject(nieuw.mapValues { JSONArray(it.value) }).toString()).putBoolean("verhuisd", true) }
     }
 
     private fun lees(): Map<String, List<String>> {
         val json = runCatching { JSONObject(bewaard.getString("alle", null) ?: "{}") }.getOrDefault(JSONObject())
-        val alle = metNieuweNaam(json.keys().asSequence().associateWith { naam -> json.getJSONArray(naam).let { l -> List(l.length()) { l.getString(it) } } })
+        val ruw = json.keys().asSequence().associateWith { naam -> json.getJSONArray(naam).let { l -> List(l.length()) { l.getString(it) } } }
+        // maar één keer, anders verdwijnt een lijst die je zelf "Favorieten" noemt
+        val alle = if (bewaard.getBoolean("verhuisd", false)) ruw else metNieuweNaam(ruw)
         return mapOf(FAVORIETEN to alle[FAVORIETEN].orEmpty()) + alle
     }
 }

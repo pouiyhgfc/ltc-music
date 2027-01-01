@@ -151,7 +151,7 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
                         }
                     }
                 }
-                bericht?.let { b -> Balk(b.tekst, b.knop, Modifier.align(Alignment.BottomCenter)) { b.doe(); bericht = null } }
+                Melding(bericht, { bericht = null }, Modifier.align(Alignment.BottomCenter))
             }
             if (huidig != null) MiniBalk(huidig, staat) { nuOpen = true }
             TabBalk(TABS, tab) {
@@ -183,6 +183,7 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
                         if (inhoud.isEmpty()) Leeg("Still empty", if (naam == FAVORIETEN) "Tap the heart on a song you like." else "Press and hold a song and choose Add to playlist.")
                         else NummerLijst(inhoud, staat, metKnoppen = true) { menu = it }
                     }
+                    Melding(bericht, { bericht = null }, Modifier.align(Alignment.BottomCenter).then(if (huidig == null) Modifier.navigationBarsPadding() else Modifier))
                 }
                 if (huidig != null) MiniBalk(huidig, staat, Modifier.navigationBarsPadding()) { nuOpen = true }
             }
@@ -190,6 +191,7 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
         if (nuOpen && huidig != null) {
             BackHandler { nuOpen = false }
             NuScherm(huidig, staat, opId, favoriet = huidig.sleutel in lijsten[FAVORIETEN].orEmpty(), onFavoriet = { model.lijsten.wissel(FAVORIETEN, huidig.sleutel) }, onMeer = { menu = huidig }) { nuOpen = false }
+            Melding(bericht, { bericht = null }, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
         }
         if (mappenOpen) {
             BackHandler { mappenOpen = false }
@@ -220,6 +222,12 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
             for ((naam, inhoud) in lijsten) Rij(naam, aantal(inhoud.size), { klaar(naam) }, links = { Icon(painterResource(Deel.drawable.ic_lijst), null, tint = LtcKleuren.neutraal) })
         }
     }
+}
+
+/** Staat in elke laag (hoofdscherm, open lijst, speler), want een laag eroverheen verbergt hem. */
+@Composable
+private fun Melding(bericht: Bericht?, onWeg: () -> Unit, modifier: Modifier) {
+    if (bericht != null) Balk(bericht.tekst, bericht.knop, modifier) { bericht.doe(); onWeg() }
 }
 
 @Composable

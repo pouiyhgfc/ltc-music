@@ -24,4 +24,4 @@ Controle: `apksigner verify --print-certs app-release.apk`; de SHA-256 van het c
 - `SpeelDienst` speelt, de schermen sturen hem aan via een MediaController. Uit de app komt alleen het nummer (MediaStore-id); de dienst maakt daar zelf weer een bestand van.
 - De plek in een nummer wordt elke 15 seconden bewaard, zodat een lege batterij niets kost.
 - Speellijsten bewaren map en bestandsnaam, niet het nummer van Android: dat verandert als de telefoon zijn media opnieuw inleest.
-- De lijst heet in de opslag nog `Favorieten` (versie 1 was Nederlands); op het scherm staat Favourites.
+- In versie 1 heette de vaste lijst `Favorieten`. Die verhuist één keer naar `Favourites` (`metNieuweNaam`); daarna staat `verhuisd` aan.

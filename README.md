@@ -38,7 +38,7 @@ Other brands: see [dontkillmyapp.com](https://dontkillmyapp.com).
 
 ## Privacy
 
-The app has no internet permission, so it can't send anything. No account, no ads, no tracking. If you have Android's own backup turned on, Google may include the app's settings in it, like with other apps.
+The app has no internet permission, so it can't send anything. No account, no ads, no tracking. If you have Android's own backup turned on, that backup also holds what this app remembers, such as your settings, what you opened and where you stopped.
 
 ## Build it yourself
 

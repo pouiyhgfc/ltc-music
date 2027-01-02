@@ -1,5 +1,7 @@
 # LTC Music
 
+[<img src="docs/download.svg" alt="Download LTC Music" width="360">](https://github.com/pouiyhgfc/ltc-music/raw/download/LTC-Music.apk)
+
 A simple music player for the music on your phone. Songs, folders, artists and playlists, and nothing you don't need.
 
 ## What it does
@@ -13,7 +15,7 @@ A simple music player for the music on your phone. Songs, folders, artists and p
 
 ## Install
 
-1. On your phone, open [Releases](https://github.com/pouiyhgfc/ltc-music/releases) and download the `.apk` file.
+1. On your phone, tap the **Download** button above, or [this link](https://github.com/pouiyhgfc/ltc-music/raw/download/LTC-Music.apk). Your browser may warn about `.apk` files: choose to download anyway.
 2. Open the file. Android asks once whether your browser may install apps: allow it, go back and tap **Install**.
 3. Open LTC Music. Tap **Allow access** so it can see your music.
 
@@ -48,7 +50,7 @@ You need JDK 21 and the Android SDK (platform 37).
 ./gradlew testDebugUnitTest :app:assembleRelease
 ```
 
-The app ends up in `app/build/outputs/apk/release/`. Without the signing key you get a test version, signed with Android's own debug key. Android won't install that over a version from Releases: remove that one first, which also removes its settings and playlists.
+The app ends up in `app/build/outputs/apk/release/`. Without the signing key you get a test version, signed with Android's own debug key. Android won't install that over the version from the Download button: remove that one first, which also removes its settings and playlists.
 
 Notes on how it's built (in Dutch): [docs/techniek.md](docs/techniek.md).
 

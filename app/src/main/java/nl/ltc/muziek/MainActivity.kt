@@ -26,7 +26,7 @@ class MainActivity : LtcActivity() {
         super.onCreate(savedInstanceState)
         toonNu = savedInstanceState == null && intent.getBooleanExtra(NU, false)
         toonLtc {
-            MetRecht(Manifest.permission.READ_MEDIA_AUDIO, "LTC Music", "The app plays the music on your phone. It needs access to your music for that. Nothing is sent to the internet.") {
+            MetRecht(Manifest.permission.READ_MEDIA_AUDIO, "LTC Music", "The app plays the music on your phone. It needs access to your music for that. Your music never leaves your phone.") {
                 MuziekApp(toonNu, onNuGezien = { toonNu = false })
             }
         }

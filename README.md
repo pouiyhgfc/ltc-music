@@ -7,7 +7,8 @@ A simple player for the music on your phone.
 - Songs, folders, artists and playlists
 - Queue, favourites and sleep timer
 - Keeps ringtones, recordings and WhatsApp out of your music
-- Free, no ads, no internet
+- Free, no ads, no account
+- Tells you when there's a new version
 
 Does the music stop when the screen is off? See [the guide](docs/guide.md#if-the-music-stops-with-the-screen-off).
 

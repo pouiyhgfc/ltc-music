@@ -44,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import nl.ltc.deel.Balk
+import nl.ltc.deel.UpdateRegel
 import nl.ltc.deel.Blad
 import nl.ltc.deel.HoofdKnop
 import nl.ltc.deel.Knop
@@ -128,7 +129,8 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
                 when {
                     alles == null -> Unit
                     zichtbaar.isEmpty() -> Column {
-                        Kop("Music") { Knop(Deel.drawable.ic_instellingen, "Choose folders", { mappenOpen = true }) }
+                        Kop("Music") { Knop(Deel.drawable.ic_instellingen, "Settings", { mappenOpen = true }) }
+                        UpdateRegel()
                         Leeg("No music yet", "Put music on your phone, for example in Downloads or Music, and it shows up here.", "Choose folders") { mappenOpen = true }
                     }
                     else -> schermen.SaveableStateProvider(tab.name) {
@@ -138,8 +140,9 @@ fun MuziekApp(toonNu: Boolean, onNuGezien: () -> Unit, model: MuziekModel = view
                                 else Kop("Music") {
                                     Knop(Deel.drawable.ic_zoeken, "Search", { zoekt = "" })
                                     Knop(Deel.drawable.ic_sorteren, if (opNaam) "Newest first" else "By name", { opNaam = !opNaam; bericht = Bericht(if (opNaam) "By name" else "Newest first") })
-                                    Knop(Deel.drawable.ic_instellingen, "Choose folders", { mappenOpen = true })
+                                    Knop(Deel.drawable.ic_instellingen, "Settings", { mappenOpen = true })
                                 }
+                                UpdateRegel()
                                 NummerLijst(nummers, staat, metKnoppen = zoekt == null) { menu = it }
                             }
                             Tab.MAPPEN -> Groepen("Folders", remember(zichtbaar) { zichtbaar.groupBy { it.map }.toList().sortedBy { mapNaam(it.first).kaal() } }, Deel.drawable.ic_map, { mapNaam(it) }, { map, n -> "${aantal(n)} · ${mapPad(map)}" }) { open = it }

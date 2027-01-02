@@ -1,0 +1,7 @@
+naam=LTC Music
+app=nl.ltc.muziek
+versie=1.2
+code=4
+bestand=LTC-Music.apk
+sleutel=b83e300df93ad2c75612c1d386f2120ccc93b3b8dd766eb884370d81065ec544
+commit=acb61f46be1cf424a76756c92be58a2ead7377d2

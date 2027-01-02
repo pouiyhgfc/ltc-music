@@ -15,7 +15,7 @@ A simple music player for the music on your phone. Songs, folders, artists and p
 
 ## Install
 
-1. On your phone, tap [this download link](https://github.com/pouiyhgfc/ltc-music/raw/download/LTC-Music.apk). Your browser may warn about `.apk` files: choose to download anyway.
+1. On your phone, tap [this download link](https://github.com/pouiyhgfc/ltc-music/releases/latest/download/LTC-Music.apk). Your browser may warn about `.apk` files: choose to download anyway.
 2. Open the file. Android asks once whether your browser may install apps: allow it, go back and tap **Install**.
 3. Open LTC Music. Tap **Allow access** so it can see your music.
 

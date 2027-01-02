@@ -2,7 +2,7 @@
 
 A simple player for the music on your phone.
 
-[<img src="docs/download.svg" alt="Download LTC Music" width="360">](https://github.com/pouiyhgfc/ltc-music/raw/download/LTC-Music.apk)
+[<img src="docs/download.svg" alt="Download LTC Music" width="360">](https://github.com/pouiyhgfc/ltc-music/releases/latest/download/LTC-Music.apk)
 
 - Songs, folders, artists and playlists
 - Queue, favourites and sleep timer
